@@ -1,531 +1,553 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AAC Coding LLC — Custom Software, AI & Web Solutions</title>
-<style>
-  :root {
-    --bg: #07070F;
-    --surface: #0F0F1A;
-    --surface2: #16162A;
-    --border: rgba(255,255,255,0.07);
-    --blue: #4F6EF7;
-    --blue-light: #7B93FF;
-    --blue-glow: rgba(79,110,247,0.18);
-    --text: #F0F0FF;
-    --text-dim: #8888AA;
-    --text-muted: #555575;
-    --green: #34D399;
-    --yellow: #FBBF24;
-    --radius: 14px;
-    --radius-sm: 8px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatización para negocios en Acworth | AAC Coding</title>
+  <meta name="description" content="Respuestas a leads y WhatsApp, recordatorios, reseñas y cobros en unas dos semanas. Diagnóstico gratis de 20 minutos en Acworth y el norte de Atlanta.">
+  <meta name="author" content="Andrés Cabrera">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f3eee4">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="geo.region" content="US-GA">
+  <meta name="geo.placename" content="Acworth">
+  <link rel="canonical" href="https://aaccoding.com/">
+  <link rel="alternate" hreflang="es" href="https://aaccoding.com/">
+  <link rel="alternate" hreflang="en" href="https://aaccoding.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://aaccoding.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_US">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="AAC Coding">
+  <meta property="og:url" content="https://aaccoding.com/">
+  <meta property="og:title" content="Automatización para negocios en Acworth | AAC Coding">
+  <meta property="og:description" content="Respuestas a leads y WhatsApp, recordatorios, reseñas y cobros en unas dos semanas. Diagnóstico gratis de 20 minutos en Acworth y el norte de Atlanta.">
+  <meta property="og:image" content="https://aaccoding.com/assets/og-es.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AAC Coding en Acworth, GA. Conteste a cada cliente. Diagnóstico gratis de 20 minutos.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automatización para negocios en Acworth | AAC Coding">
+  <meta name="twitter:description" content="Respuestas a leads y WhatsApp, recordatorios, reseñas y cobros en unas dos semanas. Diagnóstico gratis de 20 minutos.">
+  <meta name="twitter:image" content="https://aaccoding.com/assets/og-es.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://aaccoding.com/#negocio",
+    "name": "AAC Coding LLC",
+    "url": "https://aaccoding.com/",
+    "image": "https://aaccoding.com/assets/og-es.png",
+    "logo": "https://aaccoding.com/assets/favicon.svg",
+    "email": "info@aaccoding.com",
+    "description": "Automatización e inteligencia artificial para negocios latinos locales en Acworth y el norte de Atlanta. Respuestas a leads, WhatsApp, recordatorios de citas, reseñas y cobros, en unas dos semanas.",
+    "priceRange": "$$",
+    "currenciesAccepted": "USD",
+    "knowsLanguage": ["es", "en"],
+    "founder": {
+      "@type": "Person",
+      "name": "Andrés Cabrera"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Acworth",
+      "addressRegion": "GA",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      {"@type": "City", "name": "Acworth"},
+      {"@type": "City", "name": "Kennesaw"},
+      {"@type": "City", "name": "Marietta"},
+      {"@type": "City", "name": "Woodstock"},
+      {"@type": "City", "name": "Cartersville"},
+      {"@type": "AdministrativeArea", "name": "Atlanta metropolitan area"}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Paquetes de automatización",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Arranque",
+          "url": "https://aaccoding.com/#precios",
+          "priceCurrency": "USD",
+          "description": "$897 de instalación y $149 al mes.",
+          "priceSpecification": [
+            {"@type": "UnitPriceSpecification", "price": "897", "priceCurrency": "USD", "name": "Instalación"},
+            {"@type": "UnitPriceSpecification", "price": "149", "priceCurrency": "USD", "unitText": "MONTH", "name": "Mensualidad"}
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Crecimiento",
+          "url": "https://aaccoding.com/#precios",
+          "priceCurrency": "USD",
+          "description": "$1,897 de instalación y $349 al mes. En marcha en unas dos semanas.",
+          "priceSpecification": [
+            {"@type": "UnitPriceSpecification", "price": "1897", "priceCurrency": "USD", "name": "Instalación"},
+            {"@type": "UnitPriceSpecification", "price": "349", "priceCurrency": "USD", "unitText": "MONTH", "name": "Mensualidad"}
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Cuidado continuo",
+          "url": "https://aaccoding.com/#precios",
+          "priceCurrency": "USD",
+          "description": "$249 al mes. Instalación de $0 a $497 al retomar un sistema que ya existe.",
+          "priceSpecification": [
+            {"@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "USD", "unitText": "MONTH", "name": "Mensualidad"}
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Piloto de caso de estudio — Crecimiento",
+          "url": "https://aaccoding.com/#piloto",
+          "priceCurrency": "USD",
+          "description": "Cupos limitados: $997 de instalación y $249 al mes durante 90 días. Después, $349 al mes.",
+          "priceSpecification": [
+            {"@type": "UnitPriceSpecification", "price": "997", "priceCurrency": "USD", "name": "Instalación"},
+            {"@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "USD", "unitText": "MONTH", "name": "Mensualidad los primeros 90 días"}
+          ]
+        }
+      ]
+    }
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    overflow-x: hidden;
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "es",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Esto reemplaza a quien contesta el teléfono?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Cubre lo que hoy se queda sin respuesta: el mensaje de noche, el recordatorio, la reseña y el aviso de la factura. Usted sigue hablando con sus clientes."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿En cuánto tiempo queda funcionando?",
+        "acceptedAnswer": {"@type": "Answer", "text": "El paquete Crecimiento queda en marcha en unas dos semanas después del diagnóstico, según qué tan a la mano estén WhatsApp, el calendario y los cobros."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Tengo que saber de tecnología?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. En el diagnóstico vemos qué usa hoy. Nosotros lo conectamos. Usted aprueba los mensajes antes de que salgan."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Quién paga WhatsApp, Zapier y las otras herramientas?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Usted, en sus propias cuentas, al costo. AAC Coding no le suma recargo a esas cuotas."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Atienden en español?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Sí. Andrés Cabrera trabaja en español y en inglés. El diagnóstico, los mensajes a sus clientes y el soporte pueden ser en cualquiera de los dos."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿A qué negocios y en qué zonas?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Negocios locales pequeños: oficios, restaurantes, salones, talleres y limpieza, en Acworth, Kennesaw, Marietta, Woodstock, Cartersville y el norte de Atlanta."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué incluye el precio de piloto?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Crecimiento por $997 de instalación y $249 al mes los primeros 90 días. Luego pasa a $349 al mes. Son 2 o 3 lugares, para negocios que acepten documentarse como caso de estudio."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿Pueden retomar algo que ya tengo armado?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Sí. Eso es Cuidado continuo: $249 al mes, y entre $0 y $497 de instalación según lo que haya que ordenar."}
+      },
+      {
+        "@type": "Question",
+        "name": "¿El diagnóstico de 20 minutos tiene costo?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Es una conversación corta para ver si esto le conviene. Si no es el momento, se lo decimos."}
+      }
+    ]
   }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem 2rem;
-    background: rgba(7,7,15,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: .6rem;
-    font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none;
-  }
-  .nav-logo .logo-mark {
-    width: 36px; height: 36px; border-radius: 9px;
-    background: var(--blue);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: .95rem; color: #fff;
-    letter-spacing: -.03em;
-  }
-  .nav-links { display: flex; align-items: center; gap: .25rem; }
-  .nav-links a {
-    color: var(--text-dim); text-decoration: none; font-size: .9rem;
-    padding: .45rem .75rem; border-radius: var(--radius-sm);
-    transition: color .2s, background .2s;
-  }
-  .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-  .lang-toggle {
-    display: flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-left: .5rem;
-  }
-  .lang-toggle button {
-    background: none; border: none; color: var(--text-dim);
-    padding: .35rem .65rem; font-size: .82rem; font-weight: 600;
-    cursor: pointer; transition: background .2s, color .2s;
-  }
-  .lang-toggle button.active { background: var(--blue); color: #fff; }
-  .nav-links a.nav-cta {
-    background: var(--blue); color: #fff; border: none;
-    padding: .5rem 1.2rem; border-radius: var(--radius-sm);
-    font-size: .88rem; font-weight: 600; cursor: pointer;
-    text-decoration: none; margin-left: .75rem;
-    transition: background .2s, transform .15s;
-  }
-  .nav-links a.nav-cta:hover { background: var(--blue-light); color: #fff; transform: translateY(-1px); }
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: .4rem; }
-  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    text-align: center; padding: 7rem 1.5rem 4rem;
-    position: relative; overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(79,110,247,0.13) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(79,110,247,0.07) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 80%);
-  }
-  .hero-inner { position: relative; z-index: 1; max-width: 780px; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: .5rem;
-    background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.3);
-    color: var(--blue-light); font-size: .82rem; font-weight: 600;
-    padding: .35rem .9rem; border-radius: 100px; margin-bottom: 1.75rem;
-  }
-  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-  .hero h1 {
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
-    font-weight: 800; line-height: 1.12; letter-spacing: -.03em;
-    margin-bottom: 1.25rem;
-  }
-  .hero h1 span { color: var(--blue-light); }
-  .hero p {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    color: var(--text-dim); max-width: 560px; margin: 0 auto 2.5rem;
-  }
-  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--blue); color: #fff;
-    padding: .85rem 2rem; border-radius: var(--radius-sm);
-    font-size: .95rem; font-weight: 600; text-decoration: none;
-    transition: background .2s, transform .15s, box-shadow .2s;
-    box-shadow: 0 0 0 0 rgba(79,110,247,0);
-  }
-  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,110,247,0.35); }
-  .btn-secondary {
-    background: transparent; color: var(--text);
-    padding: .85rem 2rem; border-radius: var(--radius-sm);
-    font-size: .95rem; font-weight: 600; text-decoration: none;
-    border: 1px solid var(--border); transition: border-color .2s, background .2s;
-  }
-  .btn-secondary:hover { border-color: var(--blue); background: var(--blue-glow); }
-
-  /* ── STATS ── */
-  .stats {
-    display: grid; grid-template-columns: repeat(3,1fr);
-    max-width: 700px; margin: 0 auto;
-    border: 1px solid var(--border); border-radius: var(--radius);
-    overflow: hidden; position: relative; z-index: 1; margin-top: 4rem;
-  }
-  .stat { padding: 1.5rem; text-align: center; border-right: 1px solid var(--border); }
-  .stat:last-child { border-right: none; }
-  .stat .val { font-size: 1.6rem; font-weight: 800; color: var(--blue-light); }
-  .stat .lbl { font-size: .78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .07em; margin-top: .2rem; }
-
-  /* ── SECTIONS ── */
-  section { padding: 6rem 1.5rem; }
-  .container { max-width: 1100px; margin: 0 auto; }
-  .section-label {
-    font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-    color: var(--blue-light); margin-bottom: .75rem;
-  }
-  .section-title {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800;
-    letter-spacing: -.025em; line-height: 1.2; margin-bottom: .75rem;
-  }
-  .section-sub { color: var(--text-dim); font-size: 1.05rem; max-width: 520px; margin-bottom: 3rem; }
-
-  /* ── SERVICES ── */
-  .services-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;
-  }
-  .service-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.75rem;
-    transition: border-color .25s, transform .2s, box-shadow .25s;
-    position: relative; overflow: hidden;
-  }
-  .service-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: var(--blue); opacity: 0; transition: opacity .25s;
-  }
-  .service-card:hover { border-color: rgba(79,110,247,0.35); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
-  .service-card:hover::before { opacity: 1; }
-  .service-icon {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: var(--blue-glow); border: 1px solid rgba(79,110,247,0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.25rem; margin-bottom: 1rem;
-  }
-  .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
-  .service-card p { font-size: .88rem; color: var(--text-dim); line-height: 1.6; }
-
-  /* ── PROJECTS ── */
-  .projects-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-  .project-card {
-    background: var(--bg); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.75rem; position: relative;
-    transition: border-color .25s, transform .2s;
-  }
-  .project-card:hover { border-color: rgba(79,110,247,0.3); transform: translateY(-2px); }
-  .project-tag {
-    display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .08em; padding: .2rem .6rem; border-radius: 100px;
-    margin-bottom: 1rem;
-  }
-  .tag-live { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
-  .tag-soon { background: rgba(251,191,36,0.1); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
-  .project-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
-  .project-card p { font-size: .88rem; color: var(--text-dim); margin-bottom: 1.25rem; }
-  .project-link {
-    display: inline-flex; align-items: center; gap: .4rem;
-    color: var(--blue-light); font-size: .85rem; font-weight: 600; text-decoration: none;
-    transition: gap .2s;
-  }
-  .project-link:hover { gap: .65rem; }
-  .project-link svg { transition: transform .2s; }
-  .project-link:hover svg { transform: translateX(2px); }
-  .coming-soon-badge {
-    display: inline-flex; align-items: center; gap: .35rem;
-    font-size: .82rem; color: var(--yellow); font-weight: 600;
-  }
-
-  /* ── WHY US ── */
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .why-item {
-    display: flex; align-items: flex-start; gap: 1rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 1.5rem;
-  }
-  .why-icon {
-    width: 40px; height: 40px; flex-shrink: 0; border-radius: 9px;
-    background: var(--blue-glow); display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-  }
-  .why-item h4 { font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
-  .why-item p { font-size: .85rem; color: var(--text-dim); }
-
-  /* ── CTA ── */
-  .cta-section {
-    text-align: center; padding: 6rem 1.5rem;
-    background: linear-gradient(135deg, rgba(79,110,247,0.08) 0%, rgba(79,110,247,0.03) 100%);
-    border-top: 1px solid var(--border);
-  }
-  .cta-section h2 {
-    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
-    letter-spacing: -.03em; margin-bottom: 1rem;
-  }
-  .cta-section p { color: var(--text-dim); font-size: 1.05rem; max-width: 480px; margin: 0 auto 2.5rem; }
-  .email-link {
-    color: var(--blue-light); text-decoration: none; font-size: .9rem;
-    display: inline-block; margin-top: 1.25rem; opacity: .75;
-    transition: opacity .2s;
-  }
-  .email-link:hover { opacity: 1; }
-
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 2.5rem 1.5rem;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-  }
-  .footer-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  footer .footer-logo { font-weight: 700; color: var(--text-dim); font-size: .9rem; }
-  footer .footer-links { display: flex; gap: 1.5rem; }
-  footer .footer-links a { color: var(--text-muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
-  footer .footer-links a:hover { color: var(--text-dim); }
-  footer .footer-copy { color: var(--text-muted); font-size: .8rem; }
-
-  /* ── MOBILE ── */
-  @media (max-width: 768px) {
-    nav { padding: .9rem 1.25rem; }
-    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(7,7,15,0.97); backdrop-filter: blur(16px); padding: 1rem 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
-    .nav-links.open { display: flex; }
-    .hamburger { display: flex; }
-    .why-grid { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: 1fr; }
-    .stat { border-right: none; border-bottom: 1px solid var(--border); }
-    .stat:last-child { border-bottom: none; }
-    footer .footer-inner { flex-direction: column; text-align: center; }
-  }
-  @media (max-width: 480px) {
-    .hero-actions { flex-direction: column; align-items: center; }
-    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
-  }
-</style>
+  </script>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo">
-    <div class="logo-mark">A</div>
-    AAC Coding
-  </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#services" data-en="Services" data-es="Servicios">Services</a>
-    <a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a>
-    <a href="#why" data-en="About" data-es="Nosotros">About</a>
-    <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
-    <div class="lang-toggle">
-      <button id="btnEN" class="active" onclick="setLang('en')">EN</button>
-      <button id="btnES" onclick="setLang('es')">ES</button>
-    </div>
-    <a href="mailto:info@aaccoding.com" class="nav-cta" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</a>
-  </div>
-  <div style="display:flex;align-items:center;gap:.75rem;">
-    <div class="lang-toggle" id="langToggleNav">
-      <button id="btnENm" class="active" onclick="setLang('en')">EN</button>
-      <button id="btnESm" onclick="setLang('es')">ES</button>
-    </div>
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      <span data-en="AAC Coding LLC — Bilingual Tech Partner" data-es="AAC Coding LLC — Tu socio tecnológico bilingüe">AAC Coding LLC — Bilingual Tech Partner</span>
-    </div>
-    <h1>
-      <span data-en="Code that moves your" data-es="Código que impulsa tu">Code that moves your</span><br>
-      <span data-en="business forward." data-es="negocio hacia adelante.">business <span>forward.</span></span>
-    </h1>
-    <p data-en="Custom software, web apps, AI solutions and strategic consulting — built for businesses that want to grow smarter and faster." data-es="Software a medida, aplicaciones web, soluciones de IA y consultoría estratégica — construidas para empresas que quieren crecer más rápido.">Custom software, web apps, AI solutions and strategic consulting — built for businesses that want to grow smarter and faster.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary" data-en="Start a Project →" data-es="Iniciar un proyecto →">Start a Project →</a>
-      <a href="#services" class="btn-secondary" data-en="Explore Services" data-es="Ver Servicios">Explore Services</a>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats">
-      <div class="stat">
-        <div class="val">100%</div>
-        <div class="lbl" data-en="Commitment" data-es="Compromiso">Commitment</div>
-      </div>
-      <div class="stat">
-        <div class="val" data-en="Bilingual" data-es="Bilingüe">Bilingual</div>
-        <div class="lbl" data-en="EN + ES Support" data-es="Soporte EN + ES">EN + ES Support</div>
-      </div>
-      <div class="stat">
-        <div class="val" data-en="Tailored" data-es="A tu medida">Tailored</div>
-        <div class="lbl" data-en="Solutions" data-es="Soluciones">Solutions</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="container">
-    <div class="section-label" data-en="What We Do" data-es="Qué Hacemos">What We Do</div>
-    <h2 class="section-title" data-en="Our Expertise" data-es="Nuestra Experiencia">Our Expertise</h2>
-    <p class="section-sub" data-en="Comprehensive technical solutions tailored to your unique business challenges." data-es="Soluciones técnicas integrales adaptadas a los desafíos únicos de tu negocio.">Comprehensive technical solutions tailored to your unique business challenges.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">💻</div>
-        <h3 data-en="Custom Software & Apps" data-es="Software y Apps a Medida">Custom Software & Apps</h3>
-        <p data-en="Scalable, high-performance applications built from the ground up — web, mobile, and desktop." data-es="Aplicaciones escalables y de alto rendimiento — web, móvil y escritorio.">Scalable, high-performance applications built from the ground up — web, mobile, and desktop.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🌐</div>
-        <h3 data-en="Web Development" data-es="Desarrollo Web">Web Development</h3>
-        <p data-en="Fast, modern websites and web platforms that convert visitors into customers and look great on any device." data-es="Sitios web modernos y rápidos que convierten visitantes en clientes y se ven bien en cualquier dispositivo.">Fast, modern websites and web platforms that convert visitors into customers and look great on any device.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🤖</div>
-        <h3 data-en="AI Solutions" data-es="Soluciones de IA">AI Solutions</h3>
-        <p data-en="Intelligent automation, LLM integrations, and machine learning features that give your product a competitive edge." data-es="Automatización inteligente, integraciones de LLM y características de machine learning para diferenciarte.">Intelligent automation, LLM integrations, and machine learning features that give your product a competitive edge.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🧭</div>
-        <h3 data-en="Technology Consulting" data-es="Consultoría Tecnológica">Technology Consulting</h3>
-        <p data-en="Strategic guidance on architecture, tech stack selection, and digital transformation for modern businesses." data-es="Guía estratégica en arquitectura, selección de tecnologías y transformación digital para negocios modernos.">Strategic guidance on architecture, tech stack selection, and digital transformation for modern businesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="projects-section">
-  <div class="container">
-    <div class="section-label" data-en="Our Work" data-es="Nuestros Proyectos">Our Work</div>
-    <h2 class="section-title" data-en="What We've Built" data-es="Lo Que Hemos Construido">What We've Built</h2>
-    <p class="section-sub" data-en="A selection of products we've designed, built, and shipped." data-es="Una selección de productos que hemos diseñado, construido y lanzado.">A selection of products we've designed, built, and shipped.</p>
-    <div class="projects-grid">
-      <!-- AlcaStars -->
-      <div class="project-card">
-        <span class="project-tag tag-live" data-en="Live" data-es="En vivo">Live</span>
-        <h3>AlcaStars</h3>
-        <p data-en="A Yelp-like local business directory for Venezuela — helping people discover the best businesses in their city, with reviews, ratings, and rich business profiles." data-es="Un directorio de negocios locales tipo Yelp para Venezuela — ayuda a las personas a descubrir los mejores negocios de su ciudad, con reseñas, calificaciones y perfiles detallados.">A Yelp-like local business directory for Venezuela — helping people discover the best businesses in their city, with reviews, ratings, and rich business profiles.</p>
-        <a href="https://alcastars.com.ve" target="_blank" rel="noopener" class="project-link">
-          alcastars.com.ve
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <!-- AlcaSoftware -->
-      <div class="project-card">
-        <span class="project-tag tag-live" data-en="Live" data-es="En vivo">Live</span>
-        <h3>AlcaSoftware</h3>
-        <p data-en="A professional software company website showcasing services, case studies, and a modern digital presence — built to convert." data-es="Sitio web de empresa de software profesional que muestra servicios, casos de estudio y una presencia digital moderna — construido para convertir.">A professional software company website showcasing services, case studies, and a modern digital presence — built to convert.</p>
-        <a href="https://alcasoftware.com" target="_blank" rel="noopener" class="project-link">
-          alcasoftware.com
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <!-- AlcaHub -->
-      <div class="project-card">
-        <span class="project-tag tag-soon" data-en="Coming Soon" data-es="Próximamente">Coming Soon</span>
-        <h3>AlcaHub</h3>
-        <p data-en="The next platform in the Alca ecosystem — designed to connect businesses, services, and communities across Latin America." data-es="La próxima plataforma del ecosistema Alca — diseñada para conectar negocios, servicios y comunidades en Latinoamérica.">The next platform in the Alca ecosystem — designed to connect businesses, services, and communities across Latin America.</p>
-        <span class="coming-soon-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <span data-en="In development" data-es="En desarrollo">In development</span>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="#contenido">
+        <span class="logo-mark" aria-hidden="true">A</span>
+        <span>
+          <span class="logo-name">AAC Coding</span>
+          <span class="logo-place">Acworth, GA</span>
         </span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang" aria-label="Idioma">
+          <a href="./" lang="es" hreflang="es" aria-current="page">ES</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+        </nav>
+        <a class="btn btn-primary header-cta" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-label sr-only" data-open="Abrir menú" data-close="Cerrar menú">Abrir menú</span>
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Secciones">
+        <a href="#problemas">El problema</a>
+        <a href="#automatizaciones">Automatización</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#precios">Precios</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-primary nav-book" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Empresa latina · Acworth y norte de Atlanta</p>
+          <h1>Conteste a cada cliente, <em>aunque usted esté en el trabajo.</em></h1>
+          <p class="lede">En unas dos semanas dejamos funcionando las respuestas a los mensajes y a WhatsApp, los recordatorios de citas, el pedido de reseñas y el seguimiento de las facturas. Usted sigue en el oficio. El sistema hace lo que hoy se le queda atrás.</p>
+          <ul class="trust">
+            <li>En marcha en unas dos semanas</li>
+            <li>Español e inglés, con Andrés Cabrera</li>
+            <li>Las plataformas se pagan en su cuenta, al costo</li>
+          </ul>
+        </div>
+        <aside class="audit-card" aria-labelledby="audit-title">
+          <p class="kicker">20 minutos</p>
+          <h2 id="audit-title">El diagnóstico, sin costo</h2>
+          <ul>
+            <li>Vemos dónde se le escapan los mensajes y las citas.</li>
+            <li>Elegimos qué automatizar primero.</li>
+            <li>Le decimos si el piloto le conviene, o si no es el momento.</li>
+          </ul>
+          <a class="btn btn-primary" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+          <p class="fine">Sin contrato. En español o en inglés. Si no le sirve, se lo decimos.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section band-paper" id="problemas" aria-labelledby="problemas-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">01 — El día a día</p>
+          <h2 id="problemas-title">Dónde se le van los clientes</h2>
+          <p class="lede">Pasa en oficios, restaurantes, salones, talleres y limpieza. No es falta de trabajo. Es lo que nadie alcanza a contestar.</p>
+        </div>
+        <div class="pain-grid">
+          <article class="card">
+            <p class="num">01</p>
+            <h3>El mensaje que nadie contesta</h3>
+            <p>Alguien pide un presupuesto por la noche. Usted lo ve al otro día, entre un trabajo y otro. Para entonces ya llamó a otro.</p>
+          </article>
+          <article class="card">
+            <p class="num">02</p>
+            <h3>La cita que no llega</h3>
+            <p>El espacio quedó apartado. Al cliente se le olvidó. Esa hora no se recupera, y el hueco se queda vacío.</p>
+          </article>
+          <article class="card">
+            <p class="num">03</p>
+            <h3>Buen trabajo, y ninguna reseña</h3>
+            <p>Quedan contentos y se van. En Google sigue arriba quien sí pidió la reseña a tiempo.</p>
+          </article>
+          <article class="card">
+            <p class="num">04</p>
+            <h3>La factura que hay que perseguir</h3>
+            <p>El trabajo está entregado. El pago no. Y usted no tiene el día para estar escribiendo «le recuerdo la factura».</p>
+          </article>
+        </div>
+        <div class="inline-cta">
+          <p>Si esto le está pasando, lo vemos en 20 minutos.</p>
+          <a class="btn btn-primary" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automatizaciones" aria-labelledby="auto-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 — Qué automatizamos</p>
+          <h2 id="auto-title">El seguimiento, sin que usted lo cargue</h2>
+          <p class="lede">No es un programa que reemplace su oficio. Es el mensaje que sale a tiempo, en su tono, conectado a lo que usted ya usa.</p>
+        </div>
+        <div class="industry-grid">
+          <article class="card">
+            <h3>Oficios</h3>
+            <p>Plomería, electricidad, aire acondicionado y mantenimiento del hogar. Alguien escribe «¿puede venir mañana?». Le responde en el acto, manda el recordatorio la noche anterior y, al terminar, pide la reseña.</p>
+          </article>
+          <article class="card">
+            <h3>Restaurantes</h3>
+            <p>Confirma la reservación, avisa si hay espera y pide la reseña cuando la visita ya pasó, no tres semanas después.</p>
+          </article>
+          <article class="card">
+            <h3>Salones y barberías</h3>
+            <p>Recuerda la cita 24 horas antes, deja reprogramar sin una llamada, y pide la reseña cuando el cliente sale contento.</p>
+          </article>
+          <article class="card">
+            <h3>Talleres</h3>
+            <p>Avisa cuando el carro está listo, retoma el estimado que se quedó en visto y hace seguimiento del saldo.</p>
+          </article>
+          <article class="card">
+            <h3>Limpieza</h3>
+            <p>Confirma la visita de la semana, le recuerda al cliente y manda la factura, con un seguimiento si no se pagó.</p>
+          </article>
+          <article class="card">
+            <h3>En la práctica</h3>
+            <p>Respuestas a leads y WhatsApp, recordatorios, reseñas, facturas y seguimientos. Si hace falta, conectores MCP y flujos de Zapier entre las herramientas que usted ya tiene.</p>
+          </article>
+        </div>
+        <ul class="chips" aria-label="Qué queda cubierto">
+          <li>Leads</li>
+          <li>WhatsApp</li>
+          <li>Recordatorios</li>
+          <li>Reseñas</li>
+          <li>Facturas</li>
+          <li>Zapier y MCP</li>
+        </ul>
+        <p class="note">Las cuotas de WhatsApp, Zapier y las demás plataformas se pagan en las cuentas de su negocio, al costo. AAC Coding no les suma recargo.</p>
+      </div>
+    </section>
+
+    <section class="section band-paper" id="proceso" aria-labelledby="proceso-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">03 — Cómo funciona</p>
+          <h2 id="proceso-title">Tres pasos, y usted no se queda solo</h2>
+          <p class="lede">Andrés Cabrera trabaja desde Acworth, Georgia, en español y en inglés, con negocios latinos de Kennesaw, Marietta, Woodstock, Cartersville y el resto del norte de Atlanta.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Diagnóstico gratis, 20 minutos</h3>
+            <p>Vemos por dónde se le escapan los clientes y qué conviene dejar andando primero. Si no le sirve, se lo decimos en esa misma conversación.</p>
+          </li>
+          <li>
+            <h3>Montaje en unas dos semanas</h3>
+            <p>Dejamos el paquete funcionando con sus números, su calendario y sus cuentas. Usted lee los mensajes y los aprueba antes de soltarlos.</p>
+          </li>
+          <li>
+            <h3>Acompañamiento</h3>
+            <p>Revisamos que siga corriendo, ajustamos el tono cuando el negocio cambia y estamos cuando algo se traba.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="precios" aria-labelledby="precios-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">04 — Precios en dólares (USD)</p>
+          <h2 id="precios-title">Paquetes claros, sin letra chica</h2>
+          <p class="lede">La instalación es una vez. La mensualidad mantiene el sistema y el soporte. Las herramientas externas van aparte, al costo, en su cuenta.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Arranque</h3>
+            <p class="for">Lo esencial, para un negocio que quiere el primer flujo andando.</p>
+            <p class="price-setup">$897</p>
+            <p class="price-caption">instalación, una vez</p>
+            <p class="price-month">+ $149 al mes</p>
+            <ul class="check-list">
+              <li>Respuesta automática a mensajes y WhatsApp</li>
+              <li>Recordatorios de citas</li>
+              <li>Un seguimiento: reseña o cobro</li>
+              <li>Puesta en marcha con usted</li>
+            </ul>
+            <a class="btn btn-ghost" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+          </article>
+          <article class="price-card featured">
+            <p class="badge">El principal · unas 2 semanas</p>
+            <h3>Crecimiento</h3>
+            <p class="for">El paquete completo para un negocio que ya tiene movimiento.</p>
+            <p class="price-setup">$1,897</p>
+            <p class="price-caption">instalación, una vez</p>
+            <p class="price-month">+ $349 al mes</p>
+            <ul class="check-list">
+              <li>Todo lo de Arranque</li>
+              <li>Reseñas y cobros, los dos</li>
+              <li>Varios flujos, según su oficio</li>
+              <li>Zapier y conectores MCP</li>
+              <li>En marcha en unas dos semanas</li>
+              <li>Ajustes incluidos el primer mes</li>
+            </ul>
+            <a class="btn btn-primary" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+          </article>
+          <article class="price-card">
+            <h3>Cuidado continuo</h3>
+            <p class="for">Si ya tiene algo montado y quiere que alguien lo cuide.</p>
+            <p class="price-setup">$249</p>
+            <p class="price-caption">al mes</p>
+            <p class="price-month">Instalación de $0 a $497</p>
+            <ul class="check-list">
+              <li>Revisión de lo que ya está armado</li>
+              <li>Monitoreo y correcciones</li>
+              <li>Soporte en español o en inglés</li>
+              <li>El monto de instalación depende de lo que haya que retomar</li>
+            </ul>
+            <a class="btn btn-ghost" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+          </article>
+        </div>
+
+        <aside class="pilot" id="piloto" aria-labelledby="piloto-title">
+          <p class="kicker">Cupos limitados · 2 o 3 lugares</p>
+          <h2 id="piloto-title">Crecimiento, a precio de piloto</h2>
+          <p class="lede">Para los primeros negocios que quieran ser caso de estudio. Documentamos el antes y el después, con su permiso, y lo publicamos aquí. Cuando los lugares se llenen, aplica el precio de lista.</p>
+          <div class="pilot-price">
+            <div>
+              <strong>$997</strong>
+              <span>instalación, una vez</span>
+            </div>
+            <div>
+              <strong>$249 al mes</strong>
+              <span>durante 90 días</span>
+            </div>
+            <div>
+              <strong>$349 al mes</strong>
+              <span>a partir del día 91</span>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-on-dark" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+          <p class="fine">Mismos entregables de Crecimiento. El descuento es por ser de los primeros casos, no un paquete más chico.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section band-paper" id="prueba" aria-labelledby="prueba-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">05 — Prueba</p>
+          <h2 id="prueba-title">El primer caso local va aquí</h2>
+          <p class="lede">Todavía no hay un caso de estudio publicado. No vamos a inventar reseñas ni números.</p>
+        </div>
+        <article class="case-card">
+          <p class="flag">Lugar abierto</p>
+          <h3>Su negocio puede ser el primero</h3>
+          <p>Estamos abriendo 2 o 3 lugares en Acworth y el norte de Atlanta. Cuando el primer negocio cierre sus 90 días, esta sección va a mostrar el antes y el después, con permiso: mensajes contestados, citas que sí se presentaron y reseñas pedidas a tiempo.</p>
+        </article>
+        <div class="section-head offset-block">
+          <p class="kicker">Trabajo ya publicado</p>
+          <h2>Productos que ya están en línea</h2>
+          <p class="lede">Aparte de este servicio para negocios locales. Sirven para ver que el trabajo se entrega, no como caso de un taller o un salón.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <p class="tag">Producto</p>
+            <h3>Drillbook</h3>
+            <p>Biblioteca de drills de pickleball. Se guarda un video y se encuentra de nuevo en la cancha.</p>
+            <a href="https://drillbook.app" target="_blank" rel="noopener noreferrer">drillbook.app</a>
+          </article>
+          <article class="work-card">
+            <p class="tag">Producto</p>
+            <h3>AlcaStars</h3>
+            <p>Directorio de negocios locales, con reseñas y perfiles, pensado para encontrar qué hay en la ciudad.</p>
+            <a href="https://alcastars.com.ve" target="_blank" rel="noopener noreferrer">alcastars.com.ve</a>
+          </article>
+          <article class="work-card">
+            <p class="tag">Producto</p>
+            <h3>AlcaSoftware</h3>
+            <p>Sitio de una empresa de software: servicios, casos y una presencia clara para quien llega por primera vez.</p>
+            <a href="https://alcasoftware.com" target="_blank" rel="noopener noreferrer">alcasoftware.com</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">06 — Preguntas</p>
+          <h2 id="faq-title">Lo que suele preguntarse antes de la llamada</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Esto reemplaza a quien contesta el teléfono?</summary>
+            <p>No. Cubre lo que hoy se queda sin respuesta: el mensaje de noche, el recordatorio, la reseña y el aviso de la factura. Usted sigue hablando con sus clientes.</p>
+          </details>
+          <details>
+            <summary>¿En cuánto tiempo queda funcionando?</summary>
+            <p>El paquete Crecimiento queda en marcha en unas dos semanas después del diagnóstico, según qué tan a la mano estén WhatsApp, el calendario y los cobros.</p>
+          </details>
+          <details>
+            <summary>¿Tengo que saber de tecnología?</summary>
+            <p>No. En el diagnóstico vemos qué usa hoy. Nosotros lo conectamos. Usted aprueba los mensajes antes de que salgan.</p>
+          </details>
+          <details>
+            <summary>¿Quién paga WhatsApp, Zapier y las otras herramientas?</summary>
+            <p>Usted, en sus propias cuentas, al costo. AAC Coding no le suma recargo a esas cuotas.</p>
+          </details>
+          <details>
+            <summary>¿Atienden en español?</summary>
+            <p>Sí. Andrés Cabrera trabaja en español y en inglés. El diagnóstico, los mensajes a sus clientes y el soporte pueden ser en cualquiera de los dos.</p>
+          </details>
+          <details>
+            <summary>¿A qué negocios y en qué zonas?</summary>
+            <p>Negocios locales pequeños: oficios, restaurantes, salones, talleres y limpieza, en Acworth, Kennesaw, Marietta, Woodstock, Cartersville y el norte de Atlanta.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye el precio de piloto?</summary>
+            <p>Crecimiento por $997 de instalación y $249 al mes los primeros 90 días. Luego pasa a $349 al mes. Son 2 o 3 lugares, para negocios que acepten documentarse como caso de estudio.</p>
+          </details>
+          <details>
+            <summary>¿Pueden retomar algo que ya tengo armado?</summary>
+            <p>Sí. Eso es Cuidado continuo: $249 al mes, y entre $0 y $497 de instalación según lo que haya que ordenar.</p>
+          </details>
+          <details>
+            <summary>¿El diagnóstico de 20 minutos tiene costo?</summary>
+            <p>No. Es una conversación corta para ver si esto le conviene. Si no es el momento, se lo decimos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap">
+        <h2 id="contacto-title">Traiga el mensaje que se le quedó sin contestar.</h2>
+        <p class="lede">En 20 minutos vemos qué se puede dejar andando primero, y si vale la pena. Nada de presentación larga.</p>
+        <a class="btn btn-primary btn-on-color" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+        <p><a class="email" href="mailto:info@aaccoding.com">o escríbanos a info@aaccoding.com</a></p>
+        <!--
+          WhatsApp button slot. Hidden until a business number exists.
+          Replace the placeholder number, then uncomment.
+
+          <p><a class="btn btn-on-color" href="https://wa.me/1XXXXXXXXXX">Escribir por WhatsApp</a></p>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <strong>AAC Coding LLC</strong>
+        <p>Andrés Cabrera<br>Acworth, GA<br>Norte de Atlanta: Kennesaw, Marietta, Woodstock, Cartersville</p>
+      </div>
+      <div class="footer-col">
+        <h2>Contacto</h2>
+        <a data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
+        <a href="mailto:info@aaccoding.com">info@aaccoding.com</a>
+      </div>
+      <div class="footer-col">
+        <h2>Idioma y trabajo</h2>
+        <a href="en/" lang="en" hreflang="en">English</a>
+        <a href="https://drillbook.app" target="_blank" rel="noopener noreferrer">Drillbook</a>
+        <a href="https://alcastars.com.ve" target="_blank" rel="noopener noreferrer">AlcaStars</a>
+        <a href="https://alcasoftware.com" target="_blank" rel="noopener noreferrer">AlcaSoftware</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- WHY US -->
-<section id="why">
-  <div class="container">
-    <div class="section-label" data-en="Why AAC Coding" data-es="Por Qué AAC Coding">Why AAC Coding</div>
-    <h2 class="section-title" data-en="Built different." data-es="Distintos por diseño.">Built different.</h2>
-    <p class="section-sub" data-en="We're not just a vendor — we're a long-term technical partner for businesses serious about technology." data-es="No somos solo un proveedor — somos un socio técnico a largo plazo para negocios serios en tecnología.">We're not just a vendor — we're a long-term technical partner for businesses serious about technology.</p>
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="why-icon">🌎</div>
-        <div>
-          <h4 data-en="Truly Bilingual" data-es="Verdaderamente Bilingüe">Truly Bilingual</h4>
-          <p data-en="We work comfortably in English and Spanish — no language barriers, full context preserved." data-es="Trabajamos con fluidez en inglés y español — sin barreras de idioma, contexto completo preservado.">We work comfortably in English and Spanish — no language barriers, full context preserved.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">⚡</div>
-        <div>
-          <h4 data-en="Fast & Focused" data-es="Rápido y Enfocado">Fast & Focused</h4>
-          <p data-en="Lean team, high output. We move quickly without sacrificing quality or communication." data-es="Equipo pequeño, alta productividad. Nos movemos rápido sin sacrificar calidad ni comunicación.">Lean team, high output. We move quickly without sacrificing quality or communication.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🔒</div>
-        <div>
-          <h4 data-en="Reliable & Committed" data-es="Confiables y Comprometidos">Reliable & Committed</h4>
-          <p data-en="We take ownership of every project. Your success is the only metric that matters." data-es="Nos apropiamos de cada proyecto. Tu éxito es el único indicador que importa.">We take ownership of every project. Your success is the only metric that matters.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-icon">🧠</div>
-        <div>
-          <h4 data-en="AI-Ready" data-es="Preparados para la IA">AI-Ready</h4>
-          <p data-en="We integrate modern AI capabilities into your products — from LLMs to automation pipelines." data-es="Integramos capacidades modernas de IA en tus productos — desde LLMs hasta pipelines de automatización.">We integrate modern AI capabilities into your products — from LLMs to automation pipelines.</p>
-        </div>
-      </div>
+    <div class="wrap legal">
+      <p>© 2026 AAC Coding LLC. Empresa latina en Acworth, Georgia.</p>
     </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="btn btn-primary" data-booking rel="nofollow" href="https://example.com/aaccoding-diagnostico">Diagnóstico gratis de 20 minutos</a>
   </div>
-</section>
 
-<!-- CTA / CONTACT -->
-<section id="contact" class="cta-section">
-  <h2 data-en="Ready to build something exceptional?" data-es="¿Listo para construir algo excepcional?">Ready to build something exceptional?</h2>
-  <p data-en="Let's talk about your project. We respond within 24 hours." data-es="Hablemos de tu proyecto. Respondemos en menos de 24 horas.">Let's talk about your project. We respond within 24 hours.</p>
-  <a href="mailto:info@aaccoding.com" class="btn-primary" style="display:inline-block;" data-en="Send us an Email →" data-es="Envíanos un email →">Send us an Email →</a>
-  <br>
-  <a href="mailto:info@aaccoding.com" class="email-link">info@aaccoding.com</a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <span class="footer-logo">© 2025 AAC Coding LLC. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></span>
-    <div class="footer-links">
-      <a href="https://alcastars.com.ve" target="_blank">AlcaStars</a>
-      <a href="https://alcasoftware.com" target="_blank">AlcaSoftware</a>
-      <a href="mailto:info@aaccoding.com">info@aaccoding.com</a>
-    </div>
-    <span class="footer-copy" data-en="Precision. Innovation. Results." data-es="Precisión. Innovación. Resultados.">Precision. Innovation. Results.</span>
-  </div>
-</footer>
-
-<script>
-  // Language toggle
-  let lang = 'en';
-  function setLang(l) {
-    lang = l;
-    document.querySelectorAll('[data-en]').forEach(el => {
-      // For elements with both en/es, use textContent unless they have child elements
-      if (el.children.length === 0) {
-        el.textContent = l === 'en' ? el.dataset.en : el.dataset.es;
-      }
-    });
-    // Handle hero h1 specially (has nested span)
-    const h1Spans = document.querySelectorAll('.hero h1 span[data-en]');
-    h1Spans.forEach(s => {
-      if (s.children.length === 0) {
-        s.textContent = l === 'en' ? s.dataset.en : s.dataset.es;
-      }
-    });
-    // Active state
-    ['btnEN','btnENm'].forEach(id => {
-      const b = document.getElementById(id);
-      if(b) b.classList.toggle('active', l === 'en');
-    });
-    ['btnES','btnESm'].forEach(id => {
-      const b = document.getElementById(id);
-      if(b) b.classList.toggle('active', l === 'es');
-    });
-    document.documentElement.lang = l;
-  }
-
-  // Mobile nav
-  function toggleMenu() {
-    document.getElementById('navLinks').classList.toggle('open');
-  }
-
-  // Close menu on link click
-  document.querySelectorAll('#navLinks a').forEach(a => {
-    a.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
-    });
-  });
-
-  // Nav scroll shadow
-  window.addEventListener('scroll', () => {
-    const nav = document.getElementById('nav');
-    nav.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,0.5)' : 'none';
-  });
-</script>
+  <!-- Booking buttons: the URL lives in assets/site.js as BOOKING_URL. -->
+  <script src="assets/site.js"></script>
 </body>
 </html>
