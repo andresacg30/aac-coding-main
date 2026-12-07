@@ -1,24 +1,18 @@
 /**
- * BOOKING URL — PLACEHOLDER
- * --------------------------------------------
- * The real Cal.com or Calendly link is not set up yet.
- * Replace ONLY this constant. Every audit button (elements with
- * [data-booking]) reads its href from here:
+ * Every audit button (elements with [data-booking]) reads its href
+ * from here:
  *   "Diagnóstico gratis de 20 minutos" on the Spanish page
  *   "Free 20-minute automation audit" on the English page
  *
  * The href written in the HTML is the no-JS fallback. Keep it the
- * same as this constant until a real booking link exists.
+ * same as this constant.
  */
-const BOOKING_URL = "https://example.com/aaccoding-diagnostico";
+const BOOKING_URL = "https://calendly.com/andrescabrera-ai/free-ai-session";
 
 document.querySelectorAll("[data-booking]").forEach((el) => {
   el.href = BOOKING_URL;
-  if (BOOKING_URL.includes("example.com")) {
-    el.rel = "nofollow";
-  } else {
-    el.removeAttribute("rel");
-  }
+  el.target = "_blank";
+  el.rel = "noopener";
 });
 
 const navToggle = document.querySelector(".nav-toggle");
