@@ -55,4 +55,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aaccoding.com/en/consulting/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aaccoding.com/consultoria/"/>
   </url>
+  <url>
+    <loc>https://aaccoding.com/booking-check/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

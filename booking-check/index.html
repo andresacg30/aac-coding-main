@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<title>Check GoHighLevel bookings against ServiceTitan | AAC Coding</title>
+<meta name="description" content="Find missing or duplicate ServiceTitan booking receipts for HighLevel visits. Try a free n8n workflow and check your fit for a $250 one-time setup.">
+<link rel="canonical" href="https://aaccoding.com/booking-check/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Booking Check for HighLevel and ServiceTitan">
+<meta property="og:description" content="Eight visits and eight booking IDs can hide two exceptions. Try the free example and see where they went.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aaccoding.com/booking-check/">
+<meta name="theme-color" content="#0c5c4b">
+<style>
+:root{--bg:#f4f8fb;--paper:#fff;--ink:#163542;--text:#405b67;--line:#d2dfe4;--leaf:#116b61;--warn:#a83d1b;--peach:#fff3e9;--mint:#e1f1ec;--font:"Avenir Next","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.46 var(--font);margin:0;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,summary,.download{font:inherit;cursor:pointer;color:var(--ink);font-weight:650;touch-action:manipulation}
+button,.download{border:1px solid var(--line);border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;min-height:44px;line-height:1.3;text-decoration:none;font-size:14px}
+button:hover,.download:hover{background:#e6f0f4;border-color:#9cb4bf}
+:focus-visible{outline:3px solid #127093;outline-offset:3px}
+button.solid{background:var(--ink);color:white;border-color:var(--ink)}
+button.solid:hover{background:#214f62}
+button.link{background:transparent;border:0;color:var(--leaf);padding:7px 4px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,92%);margin:auto}
+nav{background:white;border-bottom:1px solid var(--line)}
+nav .wrap,.brand,.navend,.row,.legend,.result-label,.branchlabel,.actions,.dialoghead{display:flex;align-items:center;gap:12px}
+nav .wrap,.dialoghead,.legend,.branchlabel,.row,.actions{justify-content:space-between}
+nav .wrap{min-height:76px}
+.brand{letter-spacing:-.7px;font-size:21px;font-weight:750;gap:9px}
+.brand svg{width:36px;height:36px}
+.issuer{font-size:13px;font-weight:550;color:var(--text);letter-spacing:0;margin-left:7px;padding-left:15px;border-left:1px solid var(--line)}
+.navend{gap:20px;color:var(--text);font-size:13px}
+h1,h2,h3,p{margin:0}
+.intro{padding:36px 0 25px}
+h1{font-size:clamp(32px,4.3vw,52px);line-height:1.13;letter-spacing:-.048em;font-weight:740;text-wrap:balance}
+.intro p{font-size:17px;color:var(--text);margin-top:10px;max-width:76ch}
+#board{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(310px,1fr);gap:clamp(24px,3.5vw,50px);align-items:start}
+#ledger{border:1px solid #cddce1;background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 4px 13px #27475106}
+.legend{background:var(--ink);color:#fff;padding:14px 22px;font-size:15px;letter-spacing:-.15px}
+.row{display:grid;grid-template-columns:minmax(80px,1fr) minmax(80px,2.6fr) minmax(100px,1fr);min-height:47px;border-bottom:1px solid #e4edf0;font-size:15px;padding:7px 22px;position:relative}
+.row:last-child{border:0}
+.row.issue{background:var(--peach);color:#893213;font-weight:690}
+.row.issue:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:#d4612a}
+.row .left,.row .right{overflow-wrap:anywhere;line-height:1.3}
+.row .right{text-align:right}
+.right span{display:block}
+.right span+span{margin-top:4px}
+.route{display:flex;align-items:center;position:relative;color:#6c9999;min-height:29px}
+.route .wire{flex:1;width:100%;height:32px}
+.route .dot{background:currentColor;border-radius:50%;width:6px;height:6px}
+.route .result-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:white;color:var(--leaf);padding:0 11px;gap:5px;font-size:13px;white-space:nowrap;font-weight:600}
+.row.issue .route{color:#be5323}
+.issue .route .result-label{background:var(--peach);color:#943511;font-weight:720}
+.actions{flex-wrap:wrap;gap:6px 15px;margin:10px 0 6px}
+.actions .pair{display:flex;gap:16px}
+aside{padding:5px 0 0}
+aside h2,dialog h2{font-size:24px;line-height:1.28;letter-spacing:-.75px;font-weight:720}
+aside h3{font-size:16px;font-weight:700;letter-spacing:-.2px}
+aside p,dialog p,details p,#status{font-size:14px;color:var(--text);line-height:1.5}
+aside p{margin-top:6px}
+aside article{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+aside h2+p{margin:4px 0 19px}
+.branchlabel{justify-content:flex-start;gap:10px;color:var(--warn)}
+.branchlabel svg{flex:0 0 22px;width:22px;height:22px}
+#review{max-height:370px;overflow:auto}
+#review .ok{color:var(--leaf)}
+#try{width:100%;margin:4px 0 0;min-height:47px}
+#status{margin:12px 0 0;min-height:23px;color:var(--leaf);font-weight:580}
+details{border-top:1px solid var(--line);margin:10px 0 30px;padding-top:15px;max-width:100%}
+summary{font-size:14px;width:fit-content}
+details p{max-width:78ch;margin:9px 0}
+dialog{width:min(660px,95vw);padding:24px;border:1px solid var(--line);border-radius:15px;color:var(--ink);max-height:95dvh}
+dialog::backdrop{background:rgb(12 39 51 / 46%)}
+.dialoghead{margin-bottom:10px}
+.dialoghead button{padding:4px 13px;min-height:40px}
+.fields{display:grid;grid-template-columns:.85fr 1.25fr;gap:16px;margin:18px 0 10px}
+label{display:grid;gap:5px;font-size:14px;font-weight:650}
+label small{font-size:12px;color:var(--text);font-weight:500}
+textarea{width:100%;height:202px;font:15px/1.45 var(--font);padding:9px;border:1px solid #8dabb7;border-radius:7px;resize:vertical;color:var(--ink);background:#fbfdff}
+#err{color:var(--warn);font-weight:620}
+@media(max-width:880px){
+#board{grid-template-columns:1fr;gap:20px}.wrap{max-width:690px}
+.intro{padding:26px 0 20px}aside{border-top:1px solid var(--line);padding:18px 0 0}
+.row{min-height:42px}.navend>span{display:none}#review{max-height:none}
+}
+@media(max-width:560px){
+nav .wrap{min-height:64px}.wrap{width:92%}.brand{gap:6px;font-size:18px}.brand svg{width:29px;height:29px}.issuer{display:none}.download{padding:9px;font-size:13px}.intro p{font-size:15px}.legend{font-size:14px;padding:12px 13px}
+.row{grid-template-columns:minmax(58px,1fr) minmax(102px,2fr) minmax(70px,1fr);padding:6px 13px;gap:5px;font-size:14px}
+.route .result-label{padding:0 6px;font-size:12px}.route .dot{height:4px;width:4px}
+.actions .pair{gap:10px}.actions button{font-size:13px}.actions>button{padding:9px 10px}
+.fields{grid-template-columns:1fr;gap:10px}textarea{height:108px}dialog{padding:16px}
+}
+@media(max-width:365px){.download svg{display:none}.brand{font-size:17px}.actions .pair{gap:7px}.row{padding:5px 10px;font-size:13px}.route .result-label{padding:0 4px;font-size:11px}}
+@font-face{font-family:AAC;src:url(../assets/fonts/source-sans-3.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:Heading;src:url(../assets/fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--font:AAC,"Segoe UI",sans-serif;--bg:#f3eee4;--ink:#1b1714;--text:#534c44;--line:#d9cebe;--leaf:#0c5c4b;--paper:#fffdf8;--peach:#ffede1}
+*{scroll-margin-top:20px}
+a{color:var(--leaf);text-underline-offset:3px}
+nav{background:var(--paper)}
+nav .wrap,.navend,.brand{flex-wrap:wrap}
+.brand{color:var(--ink);text-decoration:none}
+.brand rect{fill:var(--leaf)}
+.navend{gap:18px}
+.primary{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1.2;min-height:45px;border-radius:8px;padding:11px 17px;color:white;background:var(--leaf);text-decoration:none;font-weight:650}
+.primary:hover{background:#084237}
+#download{font-size:15px;font-weight:600}
+#download:hover{color:#043c30}
+h1,h2,aside h2,dialog h2{font-family:Heading,Georgia,serif;font-weight:600;letter-spacing:-.04em}
+h1{font-size:clamp(35px,5vw,60px)}
+h2{font-size:clamp(30px,3vw,42px);line-height:1.08}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.025em}
+aside h2{font-size:28px}
+p,aside p,dialog p,details p,#status,.intro p,.row,.legend,aside h3{font-size:17px}
+#ledger{border-color:var(--line)}
+.legend,button.solid{background:#084237;color:white;border-color:#084237}
+button.solid:hover{background:#12604e}
+.row{border-color:#eee8e0;padding-block:6px}
+.row,.route .result-label:not(.issue .result-label){background:var(--paper)}
+.row.issue{background:var(--peach)}
+.row .result-label{font-size:14px}
+.intro p{max-width:82ch;font-size:19px}
+.actions button,#try,summary{font-size:16px}
+#status{margin:3px 0 0}
+#hint,.limits,.example-call{font-size:16px}
+#hint{margin-top:12px}
+.example-call{display:block;margin-top:18px;font-weight:680}
+.sale{border-top:1px solid var(--line);padding:40px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:7%;align-items:start;margin-top:20px}
+.sale p{margin:12px 0 16px;color:var(--text);font-weight:430}
+.sale .limits,.fitbox small{color:var(--text)}
+.deliver h3{margin:26px 0 8px}
+.deliver ul{padding-left:22px;font-size:17px;line-height:1.47;font-weight:460;margin-top:12px}
+.deliver li{margin:10px 0;padding-left:5px}
+.deliver li::marker{color:var(--leaf)}
+.fitbox{padding:26px 30px 22px;border-radius:15px;background:var(--paper);border:1px solid var(--line)}
+.fitbox h3{font-size:24px}
+.fitbox p{margin:8px 0 14px;font-size:16px}
+fieldset{padding:0 0 10px;margin:0;border:0;min-width:0}
+legend{padding:0;font-size:16px;line-height:1.34;font-weight:650}
+fieldset label{display:inline-flex;align-items:center;min-height:40px;gap:6px;margin-right:20px;font-size:16px;font-weight:500;cursor:pointer}
+input[type=radio]{margin:0;accent-color:var(--leaf);width:17px;height:17px}
+#result{color:#084237;font-weight:620;border-top:1px solid var(--line);padding-top:14px}
+#call{display:inline-block;margin:13px 14px 11px 0;font-size:16px;font-weight:620}
+#ask{display:flex}
+.fitbox small{display:block;font-size:14px;font-weight:440}
+footer{padding:18px 0 35px;display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}
+footer a{font-weight:650}
+.fallback{height:initial;padding:10px 0;font-size:17px}
+@media(max-width:880px){.sale{grid-template-columns:1fr;gap:16px;padding:25px 0}.fitbox{padding:22px}.navend{gap:12px}}
+@media(max-width:560px){nav .wrap{gap:4px;flex-wrap:nowrap}.navend{flex-wrap:nowrap;gap:8px}.brand{font-size:17px}.brand .issuer{display:none}#download{display:none}.navend .primary{font-size:14px;padding:9px 12px;min-height:40px}.intro p{font-size:17px}.legend{font-size:14px}.row{font-size:15px}.row .result-label{font-size:13px}.intro{padding-top:22px}.fitbox{padding:18px 16px}fieldset label{margin-right:13px;font-size:15px}.actions button{font-size:14px}}
+@media(max-width:359px){.brand{font-size:16px}.brand svg{width:23px}.legend,.row{font-size:13px}.row .result-label{font-size:12px}fieldset label{margin-right:6px}.actions>button{padding:7px}.navend .primary{padding:8px}.actions button{font-size:13px}}
+
+</style></head>
+<body>
+<nav aria-label="Booking Check"><div class="wrap">
+<a class="brand" href="https://aaccoding.com/en/"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#116b61"/><path d="M8 18h5c5 0 4-8 10-8h4m-14 8c5 0 4 8 10 8h4" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/><g fill="white"><circle cx="8" cy="18" r="2.75"/><circle cx="27" cy="10" r="2.75"/><circle cx="27" cy="26" r="2.75"/></g></svg>Booking Check <span class="issuer">AAC Coding</span></a>
+<div class="navend"><a id="download" download="AAC-Booking-Check.n8n.json">Free n8n workflow</a><a class="primary" href="#fit">Check my setup</a></div></div></nav>
+<main class="wrap">
+<section class="intro" aria-live="polite"><h1 id="headline">8 visits. 8 receipts. 2 to check.</h1><p id="caption">Match GoHighLevel visits with the booking IDs returned by ServiceTitan. In this fictional example V-203 is missing and V-206 has two IDs.</p></section>
+<noscript><p class="fallback">Turn on JavaScript for the interactive example, or use the free booking link below.</p><style>#board,.questions,#result,#download,.workflow{display:none}</style></noscript><div id="board">
+<section aria-label="Visit and receipt comparison">
+<div id="ledger"><div class="legend"><strong>HighLevel visits</strong><strong>ServiceTitan receipts</strong></div><div id="rows"></div></div>
+<div class="actions"><div class="pair"><button id="replay" class="link">Replay a receipt</button><button id="reset" class="link">Reset</button></div><button id="edit">Test sample IDs</button></div>
+<div id="status" role="status"></div>
+</section>
+<aside>
+<h2>Dispatch review</h2><p id="scope"></p>
+<div id="review"></div>
+<button id="try" class="solid">Preview corrected records</button>
+<p id="hint"></p><a class="example-call" href="#fit">See the $250 setup and check fit</a>
+</aside>
+</div>
+<section class="sale" id="fit" aria-labelledby="fit-title">
+  <div class="deliver">
+    <h2 id="fit-title">Could we check your bookings?</h2>
+    <p>Start with a free fit check. We’ll confirm your log has the IDs we need before taking payment.</p>
+    <h3>$250 USD · One-time setup</h3>
+    <ul>
+      <li>We map one existing log format for one location and one completed week.</li>
+      <li>You get a list of visits to review and a repeatable check for your own n8n workspace.</li>
+      <li>We’ll walk through up to five flagged visits with you in a 20-minute handoff.</li>
+    </ul>
+    <p class="limits">The check reads existing records. Your team verifies the schedule. Building a new integration, changing bookings and ongoing monitoring are outside this setup.</p>
+  </div>
+  <div class="fitbox">
+    <h3>Check the fit for free</h3>
+    <p>Use one location. No customer details, files or passwords needed.</p>
+    <div class="questions">
+      <fieldset><legend>Can you list the HighLevel visits that should have reached ServiceTitan, each with a unique visit ID?</legend>
+        <label><input type="radio" name="source" value="yes"> Yes</label><label><input type="radio" name="source" value="no"> No</label><label><input type="radio" name="source" value="unsure"> Unsure</label>
+      </fieldset>
+      <fieldset><legend>Does your log pair that visit ID with the booking ID returned by ServiceTitan?</legend>
+        <label><input type="radio" name="pair" value="yes"> Yes</label><label><input type="radio" name="pair" value="no"> No</label><label><input type="radio" name="pair" value="unsure"> Unsure</label>
+      </fieldset>
+      <fieldset><legend>Do you have an n8n workspace for the reusable check?</legend>
+        <label><input type="radio" name="space" value="yes"> Yes</label><label><input type="radio" name="space" value="no"> No</label><label><input type="radio" name="space" value="unsure"> Unsure</label>
+      </fieldset>
+    </div>
+    <p id="result" aria-live="polite">Pick an answer for each question, or ask us directly.</p>
+    <a class="primary" id="ask" href="mailto:info@aaccoding.com?subject=Booking%20Check%20fit%20question">Ask about my setup</a>
+    <a id="call" href="https://calendly.com/andrescabrera-ai/free-ai-session?utm_source=booking_check&amp;utm_medium=website&amp;utm_campaign=pilot" rel="noopener noreferrer" target="_blank">Book a free 20-minute call</a>
+    <small>Email opens your mail app. You review and send the answers. You can also write to <a href="mailto:info@aaccoding.com?subject=Booking%20Check">info@aaccoding.com</a>.</small>
+  </div>
+</section>
+<details class="workflow"><summary>How to run the free n8n example</summary>
+<p><a id="get-again" download="AAC-Booking-Check.n8n.json">Download the sample workflow</a>, import the JSON into n8n and run the manual trigger. Open the last node’s output and look under <b>review</b>. The download always uses the fictional sample. This example runs in your browser. The page does not upload the IDs you enter.</p>
+<p>For a pilot, start with one location and one finished time window. Allow time for sync and remove canceled records and obsolete versions. Each active HighLevel visit needs its own stable ID. The existing integration must record that ID alongside the booking ID returned by ServiceTitan. If you lack that link, ask for a sample integration log first. Names and phone numbers cannot establish a match.</p>
+<p>Repeated pairs count once. Different receipt IDs for one visit and one receipt shared across visits require review. A booking receipt alone cannot confirm a scheduled job. Neither this page nor the sample workflow contacts either service.</p>
+</details>
+<footer><a href="https://aaccoding.com/en/">AAC Coding LLC</a><span>Acworth, Georgia</span><a href="mailto:info@aaccoding.com">info@aaccoding.com</a><span>Independent service by Andrés Cabrera</span></footer></main>
+<dialog id="inputs" aria-labelledby="input-title"><div class="dialoghead"><h2 id="input-title">Test sample IDs</h2><button id="close">Close</button></div>
+<p>Use fictional IDs for one location in the same time window. Enter up to 100 lines per list, without headers. Leave out customer information.</p>
+<div class="fields"><label>Expected visits<small>One ID per line</small><textarea id="visits" spellcheck="false" maxlength="10000"></textarea></label>
+<label>Returned receipts<small>Visit ID, booking ID</small><textarea id="receipts" spellcheck="false" maxlength="16000"></textarea></label></div>
+<p id="err" role="alert"></p>
+<div class="actions"><button class="link" id="restore">Load example</button><button id="compare" class="solid">Compare IDs</button></div>
+</dialog>
+<script>
+'use strict';
+function audit(snapshot) {
+  // One closed time window per location. This function only compares identifiers.
+  function id(value, field) {
+    if (typeof value !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(value)) {
+      throw new Error('Check ' + field + '. Use an ID of 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit.');
+    }
+    return value;
+  }
+  const location = id(snapshot?.location, 'the location');
+  const { visits, receipts } = snapshot;
+  if (!Array.isArray(visits) || !Array.isArray(receipts)) throw new Error('Supply visits and receipts arrays for one location.');
+  if (visits.length + receipts.length > 10000) throw new Error('Limit one snapshot to 10,000 rows.');
+  if (!visits.length && !receipts.length) throw new Error('Both lists are empty. Check the input before running a comparison.');
+  const expected = new Set(visits.map((v,i)=>id(v,'visit row '+(i+1))));
+  const byVisit = new Map([...expected].map(v=>[v,new Set()]));
+  const byReceipt = new Map();
+  let repeatedPairs = 0;
+  for (const [i,r] of receipts.entries()) {
+    const visit = id(r?.visit,'the visit on receipt row '+(i+1));
+    const receipt = id(r?.receipt,'the receipt on row '+(i+1));
+    if (!byVisit.has(visit)) byVisit.set(visit,new Set());
+    if (!byReceipt.has(receipt)) byReceipt.set(receipt,new Set());
+    if (byVisit.get(visit).has(receipt)) repeatedPairs++;
+    byVisit.get(visit).add(receipt);
+    byReceipt.get(receipt).add(visit);
+  }
+  const guidance = {
+    missing:'Check the sync log and search dispatch before retrying.',
+    multiple:'Compare the two or more booking IDs before changing the schedule.',
+    shared:'Check which visit owns the shared booking ID.',
+    unexpected:'Check the time window, location and canceled visits.'
+  };
+  const rows = [...byVisit].map(([visit,set])=>{
+    const ids = [...set];
+    const flags = [];
+    if (!expected.has(visit)) flags.push('unexpected');
+    if (!ids.length) flags.push('missing');
+    if (ids.length > 1) flags.push('multiple');
+    if (ids.some(receipt=>byReceipt.get(receipt).size > 1)) flags.push('shared');
+    return { visit, expected:expected.has(visit), receipts:ids, flags, next:flags.map(flag=>guidance[flag]) };
+  });
+  const review = rows.filter(r=>r.flags.length);
+  const summary = {visits:expected.size, receipts:byReceipt.size, matched:rows.length-review.length,
+    review:review.length, repeatedVisits:visits.length-expected.size, repeatedPairs };
+  return {location, summary, review, rows};
+}
+
+const sample={
+  "location": "Acworth-01",
+  "visits": [
+    "V-201",
+    "V-202",
+    "V-203",
+    "V-204",
+    "V-205",
+    "V-206",
+    "V-207",
+    "V-208"
+  ],
+  "receipts": [
+    {
+      "visit": "V-201",
+      "receipt": "B-801"
+    },
+    {
+      "visit": "V-202",
+      "receipt": "B-802"
+    },
+    {
+      "visit": "V-204",
+      "receipt": "B-804"
+    },
+    {
+      "visit": "V-205",
+      "receipt": "B-805"
+    },
+    {
+      "visit": "V-206",
+      "receipt": "B-806"
+    },
+    {
+      "visit": "V-206",
+      "receipt": "B-809"
+    },
+    {
+      "visit": "V-207",
+      "receipt": "B-807"
+    },
+    {
+      "visit": "V-208",
+      "receipt": "B-808"
+    }
+  ]
+};
+const file="{\n  \"name\": \"Booking Check | HighLevel visits and ServiceTitan receipts\",\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"id\": \"0df66fb8-7500-4ff1-94f0-a92fc064e0d1\",\n      \"name\": \"Run a private check\",\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        30\n      ]\n    },\n    {\n      \"parameters\": {\n        \"mode\": \"runOnceForAllItems\",\n        \"jsCode\": \"// Fictional identifiers only. Replace this node with one item per location to reuse the check.\\nreturn [{json:{\\n  \\\"location\\\": \\\"Acworth-01\\\",\\n  \\\"visits\\\": [\\n    \\\"V-201\\\",\\n    \\\"V-202\\\",\\n    \\\"V-203\\\",\\n    \\\"V-204\\\",\\n    \\\"V-205\\\",\\n    \\\"V-206\\\",\\n    \\\"V-207\\\",\\n    \\\"V-208\\\"\\n  ],\\n  \\\"receipts\\\": [\\n    {\\n      \\\"visit\\\": \\\"V-201\\\",\\n      \\\"receipt\\\": \\\"B-801\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-202\\\",\\n      \\\"receipt\\\": \\\"B-802\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-204\\\",\\n      \\\"receipt\\\": \\\"B-804\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-205\\\",\\n      \\\"receipt\\\": \\\"B-805\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-206\\\",\\n      \\\"receipt\\\": \\\"B-806\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-206\\\",\\n      \\\"receipt\\\": \\\"B-809\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-207\\\",\\n      \\\"receipt\\\": \\\"B-807\\\"\\n    },\\n    {\\n      \\\"visit\\\": \\\"V-208\\\",\\n      \\\"receipt\\\": \\\"B-808\\\"\\n    }\\n  ]\\n}}];\"\n      },\n      \"id\": \"0df66fb8-7500-4ff1-94f0-a92fc064e0d2\",\n      \"name\": \"Load fictional visits and receipts\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [\n        266,\n        30\n      ]\n    },\n    {\n      \"parameters\": {\n        \"mode\": \"runOnceForAllItems\",\n        \"jsCode\": \"function audit(snapshot) {\\n  // One closed time window per location. This function only compares identifiers.\\n  function id(value, field) {\\n    if (typeof value !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(value)) {\\n      throw new Error('Check ' + field + '. Use an ID of 1 to 64 letters, digits, dots, hyphens or underscores, starting with a letter or digit.');\\n    }\\n    return value;\\n  }\\n  const location = id(snapshot?.location, 'the location');\\n  const { visits, receipts } = snapshot;\\n  if (!Array.isArray(visits) || !Array.isArray(receipts)) throw new Error('Supply visits and receipts arrays for one location.');\\n  if (visits.length + receipts.length > 10000) throw new Error('Limit one snapshot to 10,000 rows.');\\n  if (!visits.length && !receipts.length) throw new Error('Both lists are empty. Check the input before running a comparison.');\\n  const expected = new Set(visits.map((v,i)=>id(v,'visit row '+(i+1))));\\n  const byVisit = new Map([...expected].map(v=>[v,new Set()]));\\n  const byReceipt = new Map();\\n  let repeatedPairs = 0;\\n  for (const [i,r] of receipts.entries()) {\\n    const visit = id(r?.visit,'the visit on receipt row '+(i+1));\\n    const receipt = id(r?.receipt,'the receipt on row '+(i+1));\\n    if (!byVisit.has(visit)) byVisit.set(visit,new Set());\\n    if (!byReceipt.has(receipt)) byReceipt.set(receipt,new Set());\\n    if (byVisit.get(visit).has(receipt)) repeatedPairs++;\\n    byVisit.get(visit).add(receipt);\\n    byReceipt.get(receipt).add(visit);\\n  }\\n  const guidance = {\\n    missing:'Check the sync log and search dispatch before retrying.',\\n    multiple:'Compare the two or more booking IDs before changing the schedule.',\\n    shared:'Check which visit owns the shared booking ID.',\\n    unexpected:'Check the time window, location and canceled visits.'\\n  };\\n  const rows = [...byVisit].map(([visit,set])=>{\\n    const ids = [...set];\\n    const flags = [];\\n    if (!expected.has(visit)) flags.push('unexpected');\\n    if (!ids.length) flags.push('missing');\\n    if (ids.length > 1) flags.push('multiple');\\n    if (ids.some(receipt=>byReceipt.get(receipt).size > 1)) flags.push('shared');\\n    return { visit, expected:expected.has(visit), receipts:ids, flags, next:flags.map(flag=>guidance[flag]) };\\n  });\\n  const review = rows.filter(r=>r.flags.length);\\n  const summary = {visits:expected.size, receipts:byReceipt.size, matched:rows.length-review.length,\\n    review:review.length, repeatedVisits:visits.length-expected.size, repeatedPairs };\\n  return {location, summary, review, rows};\\n}\\n\\nconst input = $input.all();\\nconst sites = new Set();\\nif (input.length > 100) throw new Error('Limit one run to 100 locations.');\\nreturn input.map((item, index)=>{\\n  const result = audit(item.json);\\n  if(sites.has(result.location)) throw new Error('Combine all rows for each location into one snapshot.');\\n  sites.add(result.location);\\n  return {json:result,pairedItem:{item:index}};\\n});\\n\"\n      },\n      \"id\": \"0df66fb8-7500-4ff1-94f0-a92fc064e0d3\",\n      \"name\": \"Check one receipt per visit\",\n      \"type\": \"n8n-nodes-base.code\",\n      \"typeVersion\": 2,\n      \"position\": [\n        566,\n        30\n      ]\n    },\n    {\n      \"parameters\": {\n        \"width\": 880,\n        \"height\": 240,\n        \"color\": 5,\n        \"content\": \"## Booking Check  /  AAC Coding\\nRun the manual trigger. In the last node, open **review**. Eight HighLevel visits and eight ServiceTitan booking receipts produce six matches. V-203 lacks a receipt and V-206 has two.\\n\\n**Try it.** In the sample node remove the pair V-206 / B-809 and add V-203 / B-803. Run again to see an empty review list. Repeating an identical pair increases repeatedPairs.\\n\\nThis offline test uses invented IDs. It makes no API calls, sends no alerts and changes no bookings.\"\n      },\n      \"id\": \"0df66fb8-7500-4ff1-94f0-a92fc064e0d4\",\n      \"name\": \"How to test\",\n      \"type\": \"n8n-nodes-base.stickyNote\",\n      \"typeVersion\": 1,\n      \"position\": [\n        -80,\n        -300\n      ]\n    },\n    {\n      \"parameters\": {\n        \"width\": 880,\n        \"height\": 308,\n        \"color\": 7,\n        \"content\": \"## Reuse the last node\\nPass one item per location for one closed time window, allowing time for synchronization. Use a location specific to the source and destination accounts. Include expected active visits only. Remove canceled visits and obsolete receipts upstream.\\n\\n**location** is a string. **visits** is a list of appointment ID strings. **receipts** is a list of objects pairing the same visit ID with the distinct booking ID returned by the destination, e.g. `{\\\"visit\\\":\\\"V-201\\\",\\\"receipt\\\":\\\"B-801\\\"}`. Keep IDs case sensitive and include no customer details. Use complete records only.\\n\\nUse a shared visit ID or an existing crosswalk. Never guess from a phone number. A receipt shows a handoff. Dispatch must verify job status. Invalid input stops the run. n8n may store execution data depending on your instance settings.\"\n      },\n      \"id\": \"0df66fb8-7500-4ff1-94f0-a92fc064e0d5\",\n      \"name\": \"Input contract\",\n      \"type\": \"n8n-nodes-base.stickyNote\",\n      \"typeVersion\": 1,\n      \"position\": [\n        -80,\n        242\n      ]\n    }\n  ],\n  \"connections\": {\n    \"Run a private check\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Load fictional visits and receipts\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Load fictional visits and receipts\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Check one receipt per visit\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"active\": false,\n  \"settings\": {\n    \"executionOrder\": \"v1\",\n    \"saveManualExecutions\": false,\n    \"saveDataSuccessExecution\": \"none\",\n    \"saveDataErrorExecution\": \"none\"\n  },\n  \"pinData\": {}\n}\n";
+const el=id=>document.getElementById(id);
+el('download').href=URL.createObjectURL(new Blob([file],{type:'application/json'}));
+const fresh=()=>JSON.parse(JSON.stringify(sample));
+let snapshot=fresh(),mode='example';
+const words=(n,word)=>n+' '+word+(n===1?'':'s');
+const make=(tag,cls,content)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=content;return node};
+const labels={missing:'Missing',multiple:'Multiple',shared:'Shared',unexpected:'Unexpected'};
+const icons={missing:'M3 11h8m3 0h.1M18 7v8',multiple:'M3 11h5c5 0 3-6 8-6h3M8 11c5 0 3 6 8 6h3',unexpected:'M5 4v14m4-7h10',shared:'M3 5h3c5 0 3 6 8 6h5M3 17h3c5 0 3-6 8-6',ok:'M3 11l5 5 11-11'};
+function route(flag){
+ const div=make('div','route');
+ const path=flag==='missing'?'M0 16H37 M37 11V21':flag==='multiple'?'M0 16H70 C84 16 76 4 87 4H100 M70 16C84 16 76 28 87 28H100':flag==='unexpected'?'M63 16H100 M63 11V21':flag==='shared'?'M0 4H13C24 4 16 16 30 16H100 M0 28H13C24 28 16 16 30 16':'M0 16H100';
+ div.innerHTML='<svg class="wire" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path d="'+path+'" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" fill="none"/></svg>';
+ if(flag!=='unexpected')div.prepend(make('span','dot'));
+ if(flag!=='missing'&&flag!=='multiple')div.append(make('span','dot'));
+ div.append(make('span','result-label',labels[flag]||'Matched'));
+ return div;
+}
+function issue(flag,title,description){
+ const a=make('article'), head=make('div','branchlabel '+flag);
+ head.innerHTML='<svg viewBox="0 0 22 22" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none" aria-hidden="true"><path d="'+icons[flag]+'"/></svg>';
+ head.append(make('h3','',title)); a.append(head,make('p','',description)); el('review').append(a);
+}
+function draw(action=''){
+ const result=audit(snapshot),s=result.summary;
+ el('headline').textContent=words(s.visits,'visit')+'. '+words(s.receipts,'receipt')+'. '+(s.review?s.review+' to check.':'All matched.');
+ el('caption').textContent=mode==='example'?'Compare GoHighLevel visits with the booking IDs returned by ServiceTitan. In this fictional example, the totals hide a missing receipt and a possible duplicate.':mode==='fixed'?'Each visit now has one distinct receipt in this corrected example.':'Each visit should have one distinct booking ID in the handoff log.';
+ el('scope').textContent=(mode==='custom'?'Local test':'Fictional shop')+' · '+s.matched+' of '+s.visits+' visits matched';
+ el('rows').replaceChildren();el('review').replaceChildren();
+ for(const r of result.rows){
+  const line=make('div','row'+(r.flags.length?' issue':''));
+  const list=make('div','right');
+  for(const receipt of r.receipts.length?r.receipts:['None'])list.append(make('span','',receipt));
+  line.append(make('div','left',r.visit),route(r.flags[0]),list);
+  el('rows').append(line);
+  if(r.flags.length){
+   const title=r.visit+' · '+r.flags.map(f=>({missing:'No receipt',multiple:words(r.receipts.length,'receipt'),shared:'Shared ID',unexpected:'Unlisted visit'})[f]).join(', ');
+   const note=r.flags.map((f,i)=>f==='multiple'&&r.receipts.length===2?'Compare '+r.receipts.join(' and ')+'. Verify both records before canceling either one.':r.next[i]).join(' ');
+   issue(r.flags[0],title,note);
+  }
+ }
+ if(!s.review)issue('ok','Every ID pairs once','The receipt check passes. Dispatch can verify the schedule in ServiceTitan.');
+ el('try').hidden=mode==='custom';el('try').textContent=mode==='fixed'?'Show original records':'Preview corrected records';
+ el('hint').textContent=mode==='fixed'?'The sample now includes B-803 for V-203 and leaves out B-809. Neither system was changed.':'This checks booking receipts only. Confirm scheduled jobs separately in ServiceTitan.';
+ el('replay').disabled=!snapshot.receipts.length||snapshot.receipts.length>=100;
+ const dup=s.repeatedVisits+s.repeatedPairs;
+ el('status').textContent=[action,dup?words(dup,'repeated row')+' counted only once.':''].filter(Boolean).join(' ');
+}
+el('reset').onclick=()=>{snapshot=fresh();mode='example';draw('Original sample restored.')};
+el('try').onclick=()=>{snapshot=fresh();mode=mode==='fixed'?'example':'fixed';if(mode==='fixed')snapshot.receipts[5]={visit:'V-203',receipt:'B-803'};draw()};
+el('replay').onclick=()=>{const copy={...snapshot.receipts[0]};snapshot.receipts.push(copy);draw('Replayed '+copy.receipt+'. Unique totals stay the same.')};
+function fill(obj){el('err').textContent='';el('visits').value=obj.visits.join('\n');el('receipts').value=obj.receipts.map(r=>r.visit+', '+r.receipt).join('\n')}
+el('edit').onclick=()=>{fill(snapshot);el('inputs').showModal()};
+el('restore').onclick=()=>fill(sample);el('close').onclick=()=>el('inputs').close();
+el('compare').onclick=()=>{
+ try{
+  const lines=id=>el(id).value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+  const visits=lines('visits'),pairs=lines('receipts');
+  if(Math.max(visits.length,pairs.length)>100)throw new Error('Shorten each list to 100 lines or fewer.');
+  const receipts=pairs.map((p,i)=>{const ids=p.split(/,|\t/).map(v=>v.trim());if(ids.length!==2)throw new Error('Use two IDs separated by a comma on receipt line '+(i+1)+'.');return {visit:ids[0],receipt:ids[1]}});
+  const next={location:'Local-test',visits,receipts};audit(next);snapshot=next;mode='custom';el('inputs').close();draw('Compared locally.');
+ }catch(e){el('err').textContent=e.message}
+};
+draw();
+el('get-again').href=el('download').href;
+for(const input of document.querySelectorAll('.questions input'))input.addEventListener('change',showFit);
+function showFit(){
+ const answers=['source','pair','space'].map(k=>document.querySelector('input[name="'+k+'"]:checked')?.value);
+ const [source,pair,space]=answers;
+ let help='Pick an answer for each question, or ask us directly.';
+ if(source==='no')help='Start with the list of visits you expected. A log of successful bookings alone cannot reveal missing visits. Hold off on payment.';
+ else if(pair==='no')help='Hold off on payment. Ask the person who set up your integration if it saves both IDs together. Matching on a phone number can combine different visits.';
+ else if(space==='no')help='The setup needs a working n8n workspace. Try the free example and check with your automation provider before buying.';
+ else if(answers.includes('unsure'))help='A quick check of your field names can settle this. Send just the column names, with no customer records.';
+ else if(answers.every(v=>v==='yes'))help='This looks like a fit. We’ll confirm the field names and one-location scope before offering a private payment link.';
+ const ready=answers.every(v=>v==='yes');
+ el('result').textContent=help;
+ el('ask').textContent=ready?'Request a $250 setup review':'Ask about my setup';
+ const body='Hi Andrés,\n\n'+(ready?'Please check my fit for the one-time $250 Booking Check setup.':'Can you help me check my log format?')+'\n\nExpected visit IDs — '+(source||'unsure')+'\nVisit IDs paired with booking IDs — '+(pair||'unsure')+'\nn8n workspace — '+(space||'unsure')+'\n\nColumn names only (no customer data or login details)\n';
+ el('ask').href='mailto:info@aaccoding.com?subject='+encodeURIComponent('Booking Check | '+(ready?'Setup review':'Fit question'))+'&body='+encodeURIComponent(body);
+}
+showFit();
+
+</script>
+</body></html>
